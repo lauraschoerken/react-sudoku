@@ -1,18 +1,39 @@
-name: Build & Push react-sudoku
+name: Test & Publish react-sudoku
+
+# Se comprueba en cada cambio. Solo master publica imagen y versión.
 
 on:
   push:
-    branches: [master]
-    tags: ['v*']
+    branches: [develop, master]
+  pull_request:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
   build:
     runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
     permissions:
-      contents: read
+      contents: write
       packages: write
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: echo "value=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
@@ -28,9 +49,9 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/react-sudoku
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest
+            type=raw,value=${{ steps.version.outputs.value }}
             type=sha
-            type=ref,event=tag
 
       - uses: docker/build-push-action@v6
         with:
@@ -40,3 +61,14 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Tag version
+        env:
+          TAG: v${{ steps.version.outputs.value }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "$TAG ya existe"
+          else
+            git tag "$TAG"
+            git push origin "refs/tags/$TAG"
+          fi

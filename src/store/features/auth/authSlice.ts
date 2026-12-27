@@ -6,6 +6,7 @@ export interface AuthUser {
 	username: string
 	email: string
 	avatar?: string | null
+	admin?: boolean
 }
 
 interface AuthState {

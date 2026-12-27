@@ -1067,3 +1067,25 @@
 		min-height: 2.75rem;
 	}
 }
+
+.access-list {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem;
+	}
+
+	span {
+		display: grid;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+}

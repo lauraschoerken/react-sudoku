@@ -33,7 +33,17 @@ export interface UserResponse {
 	id: number
 	username: string
 	email: string
+	admin?: boolean
 	avatar?: string | null
+}
+
+export interface UserSession {
+	id: string
+	userAgent: string | null
+	createdAt: string
+	lastSeenAt: string
+	expiresAt: string
+	current: boolean
 }
 
 export interface AuthResponse {
@@ -117,7 +127,7 @@ export class SudokuApiError extends Error {
 }
 
 export const isAuthError = (error: unknown) =>
-	error instanceof SudokuApiError && (error.status === 401 || error.status === 403)
+	error instanceof SudokuApiError && error.status === 401
 
 const getAuthToken = () => {
 	if (runtimeAuthToken !== undefined) return runtimeAuthToken
@@ -330,16 +340,34 @@ export const resetGame = (gameId: number) =>
 		method: 'POST',
 	})
 
-export const register = (username: string, email: string, password: string) =>
-	request<AuthResponse>('/auth/register', {
+export const createUser = (username: string, email: string, password: string) =>
+	request<UserResponse>('/users', {
 		method: 'POST',
 		body: JSON.stringify({ username, email, password }),
 	})
 
-export const login = (email: string, password: string) =>
+export const login = (identifier: string, password: string) =>
 	request<AuthResponse>('/auth/login', {
 		method: 'POST',
-		body: JSON.stringify({ email, password }),
+		body: JSON.stringify({ identifier, password }),
+	})
+
+export const logout = () => request<void>('/auth/logout', { method: 'POST' })
+
+export const getSessions = () => request<UserSession[]>('/auth/sessions')
+
+export const closeSession = (id: string) =>
+	request<void>(`/auth/sessions/${id}`, { method: 'DELETE' })
+
+export const closeOtherSessions = () =>
+	request<{ closed: number }>('/auth/sessions', { method: 'DELETE' })
+
+export const getUsers = () => request<UserResponse[]>('/admin/users')
+
+export const updateUserAccess = (id: number, access: { username?: string; password?: string }) =>
+	request<UserResponse>(`/admin/users/${id}/access`, {
+		method: 'PUT',
+		body: JSON.stringify(access),
 	})
 
 export const getCurrentUser = () => request<UserResponse>('/auth/me')
