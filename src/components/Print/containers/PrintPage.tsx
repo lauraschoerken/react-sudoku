@@ -1,7 +1,7 @@
 import '@/components/Auth/containers/AuthPage.scss'
 
-import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { useState } from 'react'
 
 import { type Difficulty, DifficultyOptions } from '@/models/utils/Difficulty'
 import { type SubgridSize, SubgridSizeOptions } from '@/models/utils/Size'

@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 
 import { setApiAuthToken } from '@/services/sudokuApi'
+
 import authReducer, { AUTH_STORAGE_KEY } from '../auth/authSlice'
 import settingsReducer, { STORAGE_KEY } from './settingsSlice'
 

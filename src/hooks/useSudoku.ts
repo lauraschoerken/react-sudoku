@@ -3,27 +3,27 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Board } from '@/models/components/Sudoku'
 import { type Difficulty, DifficultyLevels } from '@/models/utils/Difficulty'
 import { type SubgridSize, SubgridSizes } from '@/models/utils/Size'
-import { createEmptyErrorGrid, validateCell } from '@/utils/Sudoku'
+import type { GameStatus } from '@/services/sudokuApi'
 import {
+	clearStoredGameTime,
 	createGame,
 	createGameFromPuzzle,
-	clearStoredGameTime,
 	finishGame,
 	generateSudoku,
 	getActiveGame,
 	getGame,
 	pauseGame,
-	resetGame,
-	requestHint,
 	readStoredGameTime,
+	requestHint,
+	resetGame,
 	resumeGame,
 	startDailySudoku,
 	updateCell,
-	updateNotes,
-	updateGameTime,
 	updateGameSettings,
+	updateGameTime,
+	updateNotes,
 } from '@/services/sudokuApi'
-import type { GameStatus } from '@/services/sudokuApi'
+import { createEmptyErrorGrid, validateCell } from '@/utils/Sudoku'
 
 interface UseSudokuOptions {
 	dailyDate?: string

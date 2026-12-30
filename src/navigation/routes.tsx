@@ -1,11 +1,11 @@
-import { createBrowserRouter } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { createBrowserRouter } from 'react-router-dom'
 
 import { AuthPage } from '@/components/Auth/containers/AuthPage'
 import { DailySudokuPage } from '@/components/DailySudoku/containers/DailySudokuPage'
 import { DashboardPage } from '@/components/Dashboard/containers/DashboardPage'
-import Explanation from '@/components/Explanation/containers/Explanation'
 import { LoginPrompt } from '@/components/elements/LoginGate/LoginGate'
+import Explanation from '@/components/Explanation/containers/Explanation'
 import { PrintPage } from '@/components/Print/containers/PrintPage'
 import { Settings } from '@/components/Settings/containers/Settings'
 import { Sudoku } from '@/components/Sudoku/containers/Sudoku'

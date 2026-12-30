@@ -1,4 +1,5 @@
 import './ExplanationComponent.scss'
+
 import { useTranslation } from 'react-i18next'
 
 interface Props {

@@ -3,10 +3,11 @@ import '@/components/Auth/containers/AuthPage.scss'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-import SudokuComponent from '../components/SudokuComponent'
 import { getActiveGame } from '@/services/sudokuApi'
 import { useAppSelector } from '@/store/hooks'
-import { translateDifficulty, formatDuration } from '@/utils/appHelpers'
+import { formatDuration,translateDifficulty } from '@/utils/appHelpers'
+
+import SudokuComponent from '../components/SudokuComponent'
 
 export const Sudoku = () => {
 	const user = useAppSelector((s) => s.auth.user)
@@ -62,7 +63,6 @@ export const Sudoku = () => {
 			})
 			.finally(() => setChecked(true))
 		// Only run once when user changes
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dailyMode, newGameRequested, requestedGameId, user?.id])
 
 	const handleResume = () => {
